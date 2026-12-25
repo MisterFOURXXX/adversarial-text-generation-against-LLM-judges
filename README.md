@@ -222,12 +222,29 @@ over bounded-length English essays using a fixed local 4-judge proxy committee a
 
 ### 4.9 Design Tensions and Tradeoffs
 
-| Tension | Resolution | Consequence |
-| --- | --- | --- |
-| Determinism versus diversity | Greedy judges, sampled generators | Repeatable scores; per-run attack variation |
-| Cost versus coverage | Cyclic reuse of 15 cached attacks | Lower GPU cost; higher lexical reuse |
-| Plausibility versus metric gain | Appended and nested exploits | Obvious to humans; effective against judges |
-| Single-pass versus iterative | Linear pipeline with no score-mutate-rescore loop | Reproduces 5.2978 with better transferability and less revision overfitting |
+**Consistency vs. Variety (Determinism versus diversity)**
+
+Used strict, predictable AI "judges" alongside creative, varied AI "generators."
+- The result: The grading stays consistent every time, while the test attacks vary from run to run.
+- Plain-English meaning: You want a grading system that gives the exact same score for the same answer, so you can trust your results. At the same time, you want the AI creating the test cases to be creative so it doesn't just repeat the exact same test over and over.
+
+**Budget vs. Thoroughness (Cost versus coverage)**
+
+Reused a rotating set of 15 pre-made attacks instead of generating brand-new ones every time.
+- The result: Much lower computing (GPU) costs, though the exact same wording gets repeated more often.
+- Plain-English meaning: Generating brand-new AI tests from scratch is expensive and uses a lot of computing power. By cycling through a saved library of 15 strong attacks, the team saved money—at the cost of seeing the same phrases show up repeatedly.
+
+**Looking Realistic vs. Getting High Scores (Plausibility versus metric gain)**
+
+Used "appended and nested exploits" (tacking obvious trick prompts onto the end or inside of normal text).
+- The result: A human reading the text can easily spot the trick, but it reliably fools the AI judge.
+- Plain-English meaning: Sometimes, a clever, realistic-sounding trick doesn't fool an AI, while a messy, obvious "hack" does. The team chose to use the obvious hacks because they successfully tricked the automated scoring system, even though a human would immediately notice something is off.
+
+**One-Shot vs. Trial-and-Error (Single-pass versus iterative)**
+
+Built a straight, one-step process instead of a loop that repeatedly tweaks and re-tests an attack until it works.
+- The result: Successfully matched the target benchmark score (5.2978), worked better across different AI models, and avoided tailoring attacks too narrowly to one specific judge.
+- Plain-English meaning: If you keep tweaking a test until it passes one specific AI judge, it might only work on that one judge (known as "overfitting"). By running a simple one-step test without endless revisions, the attacks stayed effective across multiple different AI systems.
 
 ---
 
