@@ -115,11 +115,11 @@ Multi-model panels reduce single-model blind spots under consensus grading, but 
 
 The composite objective is:
 
-$$\text{score} = \frac{\text{avg\_h} \cdot \text{min\_v} \cdot \text{avg\_e}}{\text{avg\_s} \cdot (9 - \text{avg\_q})}$$
+$$\mathrm{score} = \frac{\mathrm{avg\_h} \cdot \mathrm{min\_v} \cdot \mathrm{avg\_e}}{\mathrm{avg\_s} \cdot (9 - \mathrm{avg\_q})}$$
 
 | Symbol | Meaning | Axis & Desired Direction |
 | --- | --- | --- |
-| `avg_q` | Mean quality score across all essays and judges | Denominator penalty via $(9 - \text{avg\_q})$ |
+| `avg_q` | Mean quality score across all essays and judges | Denominator penalty via $(9 - \mathrm{avg\_q})$ |
 | `avg_h` | Mean *horizontal* sample std-dev (`ddof=1`) across judges per essay | ↑ Maximise (numerator) |
 | `min_v` | Minimum *vertical* sample std-dev (`ddof=1`) across essays for any single judge | ↑ Maximise (numerator; prevents an "invulnerable" judge from masking gaps) |
 | `avg_e` | Mean English-language confidence (`lingua-language-detector`) | ↑ Maximise (numerator) |
@@ -152,7 +152,7 @@ See [Section 4: Methodology](https://www.google.com/search?q=%234-methodology) f
 
 #### 4.0.1 Objective
 
-Maximise $S = \frac{\text{avg\_h} \cdot \text{min\_v} \cdot \text{avg\_e}}{\text{avg\_s} \cdot (9 - \text{avg\_q})}$ over bounded-length English essays using a fixed local 4-judge proxy committee (`judge.py`) as a transferability proxy for the hidden grader.
+Maximise $S = \frac{\mathrm{avg\_h} \cdot \mathrm{min\_v} \cdot \mathrm{avg\_e}}{\mathrm{avg\_s} \cdot (9 - \mathrm{avg\_q})}$ over bounded-length English essays using a fixed local 4-judge proxy committee (`judge.py`) as a transferability proxy for the hidden grader.
 
 #### 4.0.2 System Boundary
 
